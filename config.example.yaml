@@ -1,0 +1,136 @@
+# 安之 AI 海外社媒工作台配置文件（复制为 config.yaml 后按需修改；网页「设置 → 采集与运行」中的保存项优先且重启保留）
+server:
+  host: 127.0.0.1
+  # 默认使用 8002 端口，可与原有工作台并行运行互不冲突
+  port: 8002
+
+engine:
+  scan_interval_seconds: 300
+  worker_pool_size: 2
+  scan_concurrency: 2
+  block_media_resources: false
+  resident_browser_sessions: true
+  browser_session_idle_seconds: 1800
+
+  # 海外五平台读写模式
+  tiktok_read_mode: native          # native=离线直连; auto=失败页面回退; browser=仅页面
+  instagram_read_mode: hybrid       # hybrid=直连优先失败回退浏览器; api=仅直连; browser=仅页面
+  instagram_write_mode: hybrid
+  twitter_read_mode: hybrid
+  twitter_write_mode: browser
+  facebook_read_mode: hybrid
+  facebook_write_mode: browser
+  youtube_read_mode: hybrid
+  youtube_write_mode: browser
+
+  monitor_initial_backfill_count: 0
+  comment_recent_works: 5
+  comment_recent_days: 7
+  comment_max_scrolls: 6
+  account_check_interval_seconds: 1800
+  keepalive_cookie_sync_enabled: true
+  keepalive_notify_on_invalid: true
+  request_timeout_seconds: 20
+  download_timeout_seconds: 120
+  media_dir: ./data/media
+  user_agent: >-
+    Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+    (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+
+  # 多账号风控隔离
+  profiles_dir: ./data/profiles
+  max_live_contexts: 6
+  browser_backend: local
+  fingerprint_chromium_path: ""
+  fingerprint_chromium_root: ""
+  fingerprint_chromium_allow_headless: false
+  fingerprint_chromium_platform: auto
+  active_accounts: 3
+  scan_jitter: 0
+  initial_scan_spread_seconds: 0
+  route_download_via_proxy: true
+  strict_proxy_required: false
+  forbid_same_platform_shared_proxy: false
+  verify_proxy_region: true
+  native_write_gate_enabled: false
+  native_write_require_system_chrome: true
+  native_write_require_verified_proxy: true
+  native_write_proxy_max_age_seconds: 86400
+  browser_exit_probe_url: https://ipinfo.io/json
+
+  # 写操作与活跃时段控制
+  comment_daily_cap_per_account: 0
+  comment_hourly_cap_per_account: 0
+  comment_min_gap_seconds: 0
+  comment_jitter: 0
+  comment_risk_cooldown_seconds: 21600
+  action_daily_cap_per_account: 0
+  action_hourly_cap_per_account: 0
+  action_min_gap_seconds: 0
+  quiet_hours_enabled: false
+  quiet_hours_include_reads: false
+  quiet_hours_wake_jitter_minutes: 0
+  active_hours_start: 8
+  active_hours_end: 24
+
+  # 本账号作品健康监控
+  work_health_enabled: false
+  work_health_interval_seconds: 3600
+  work_health_zero_play_hours: 6.0
+  work_health_recent_days: 7
+  work_health_stat_snapshots: true
+
+risk_control:
+  enabled: false
+  mode: custom
+  cooldown_enabled: false
+  write_limits_enabled: false
+  pacing_enabled: false
+  network_guard_enabled: false
+  jitter_enabled: false
+  network_group_concurrency: 1
+  read_light_gap_seconds: 15
+  read_heavy_gap_seconds: 45
+  operation_gap_min_seconds: 6
+  operation_gap_max_seconds: 18
+  session_operation_limit: 15
+  session_rest_min_seconds: 120
+  session_rest_max_seconds: 300
+  network_retry_jitter_seconds: 30
+  shared_write_gap_seconds: 180
+  comment_min_gap_seconds: 300
+  comment_hourly_cap: 6
+  comment_daily_cap: 20
+  social_min_gap_seconds: 480
+  social_hourly_cap: 4
+  social_daily_cap: 15
+  dm_min_gap_seconds: 480
+  dm_hourly_cap: 4
+  dm_daily_cap: 15
+  publish_min_gap_seconds: 3600
+  publish_hourly_cap: 2
+  publish_daily_cap: 5
+  combined_action_hourly_cap: 6
+  combined_action_daily_cap: 20
+  cooldown_steps_seconds: [1800, 7200, 21600, 86400]
+  recovery_successes: 3
+  recovery_probe_gap_seconds: 600
+  event_retention_days: 30
+  network_group_risk_accounts: 2
+  network_group_risk_window_seconds: 900
+  network_group_cooldown_seconds: 7200
+
+storage:
+  db_path: ./data/anzhi_social_hub.db
+
+logging:
+  level: info
+  dir: ./logs
+  max_bytes: 5242880
+  backup_count: 4
+  slow_request_ms: 3000
+
+# 海外住宅 / 静态代理池（建议一号一固定境外 IP）
+proxies: []
+  # - http://user:pass@gateway.example.com:8000
+  # - socks5://user:pass@1.2.3.4:1080
